@@ -1,0 +1,282 @@
+[
+  {
+    "epoch": 1,
+    "train_cross_entropy": 1.114122314453125,
+    "dev_cross_entropy": 1.1048119068145752,
+    "dev_route_accuracy": 0.34200000762939453,
+    "dev_selected_mean_native_loss": 2.9971184730529785,
+    "dev_selected_mean_cost": 2.031515598297119,
+    "dev_estimated_forward_ms": 9.356784814834596,
+    "dev_selected_area_counts": {
+      "2": 225,
+      "4": 134,
+      "8": 141
+    }
+  },
+  {
+    "epoch": 2,
+    "train_cross_entropy": 1.0686455078125,
+    "dev_cross_entropy": 1.1078389883041382,
+    "dev_route_accuracy": 0.3160000145435333,
+    "dev_selected_mean_native_loss": 2.9970269203186035,
+    "dev_selected_mean_cost": 2.031195878982544,
+    "dev_estimated_forward_ms": 9.354094821929932,
+    "dev_selected_area_counts": {
+      "2": 178,
+      "4": 183,
+      "8": 139
+    }
+  },
+  {
+    "epoch": 3,
+    "train_cross_entropy": 1.0447611083984376,
+    "dev_cross_entropy": 1.1083954572677612,
+    "dev_route_accuracy": 0.3319999873638153,
+    "dev_selected_mean_native_loss": 2.9971084594726562,
+    "dev_selected_mean_cost": 2.0313873291015625,
+    "dev_estimated_forward_ms": 9.355621147155762,
+    "dev_selected_area_counts": {
+      "2": 180,
+      "4": 160,
+      "8": 160
+    }
+  },
+  {
+    "epoch": 4,
+    "train_cross_entropy": 1.0255216064453125,
+    "dev_cross_entropy": 1.1175681352615356,
+    "dev_route_accuracy": 0.32199999690055847,
+    "dev_selected_mean_native_loss": 2.996610164642334,
+    "dev_selected_mean_cost": 2.0310990810394287,
+    "dev_estimated_forward_ms": 9.354526138305664,
+    "dev_selected_area_counts": {
+      "2": 176,
+      "4": 177,
+      "8": 147
+    }
+  },
+  {
+    "epoch": 5,
+    "train_cross_entropy": 1.00357373046875,
+    "dev_cross_entropy": 1.1167865991592407,
+    "dev_route_accuracy": 0.34599998593330383,
+    "dev_selected_mean_native_loss": 2.9989750385284424,
+    "dev_selected_mean_cost": 2.031958818435669,
+    "dev_estimated_forward_ms": 9.354972385406494,
+    "dev_selected_area_counts": {
+      "2": 178,
+      "4": 170,
+      "8": 152
+    }
+  },
+  {
+    "epoch": 6,
+    "train_cross_entropy": 0.9795996704101563,
+    "dev_cross_entropy": 1.1281439065933228,
+    "dev_route_accuracy": 0.34200000762939453,
+    "dev_selected_mean_native_loss": 2.9957985877990723,
+    "dev_selected_mean_cost": 2.0307273864746094,
+    "dev_estimated_forward_ms": 9.353659931182861,
+    "dev_selected_area_counts": {
+      "2": 170,
+      "4": 191,
+      "8": 139
+    }
+  },
+  {
+    "epoch": 7,
+    "train_cross_entropy": 0.9545910034179688,
+    "dev_cross_entropy": 1.1327062845230103,
+    "dev_route_accuracy": 0.35199999809265137,
+    "dev_selected_mean_native_loss": 2.9965453147888184,
+    "dev_selected_mean_cost": 2.0310375690460205,
+    "dev_estimated_forward_ms": 9.354160539627076,
+    "dev_selected_area_counts": {
+      "2": 173,
+      "4": 183,
+      "8": 144
+    }
+  },
+  {
+    "epoch": 8,
+    "train_cross_entropy": 0.930121826171875,
+    "dev_cross_entropy": 1.1387470960617065,
+    "dev_route_accuracy": 0.34599998593330383,
+    "dev_selected_mean_native_loss": 2.9985313415527344,
+    "dev_selected_mean_cost": 2.0316340923309326,
+    "dev_estimated_forward_ms": 9.353365411758423,
+    "dev_selected_area_counts": {
+      "2": 177,
+      "4": 194,
+      "8": 129
+    }
+  },
+  {
+    "epoch": 9,
+    "train_cross_entropy": 0.9080966796875,
+    "dev_cross_entropy": 1.1716063022613525,
+    "dev_route_accuracy": 0.335999995470047,
+    "dev_selected_mean_native_loss": 2.9959070682525635,
+    "dev_selected_mean_cost": 2.0309271812438965,
+    "dev_estimated_forward_ms": 9.355173112869263,
+    "dev_selected_area_counts": {
+      "2": 173,
+      "4": 168,
+      "8": 159
+    }
+  },
+  {
+    "epoch": 10,
+    "train_cross_entropy": 0.8861942138671876,
+    "dev_cross_entropy": 1.1853047609329224,
+    "dev_route_accuracy": 0.3400000035762787,
+    "dev_selected_mean_native_loss": 2.996218204498291,
+    "dev_selected_mean_cost": 2.030944347381592,
+    "dev_estimated_forward_ms": 9.354338554382323,
+    "dev_selected_area_counts": {
+      "2": 180,
+      "4": 179,
+      "8": 141
+    }
+  },
+  {
+    "epoch": 11,
+    "train_cross_entropy": 0.8591602783203125,
+    "dev_cross_entropy": 1.1821727752685547,
+    "dev_route_accuracy": 0.3540000021457672,
+    "dev_selected_mean_native_loss": 2.993708610534668,
+    "dev_selected_mean_cost": 2.0300326347351074,
+    "dev_estimated_forward_ms": 9.353873802185058,
+    "dev_selected_area_counts": {
+      "2": 164,
+      "4": 189,
+      "8": 147
+    }
+  },
+  {
+    "epoch": 12,
+    "train_cross_entropy": 0.8255874633789062,
+    "dev_cross_entropy": 1.1900824308395386,
+    "dev_route_accuracy": 0.335999995470047,
+    "dev_selected_mean_native_loss": 2.993509292602539,
+    "dev_selected_mean_cost": 2.029895067214966,
+    "dev_estimated_forward_ms": 9.35322861480713,
+    "dev_selected_area_counts": {
+      "2": 172,
+      "4": 197,
+      "8": 131
+    }
+  },
+  {
+    "epoch": 13,
+    "train_cross_entropy": 0.7992738037109375,
+    "dev_cross_entropy": 1.216062068939209,
+    "dev_route_accuracy": 0.35199999809265137,
+    "dev_selected_mean_native_loss": 2.994948625564575,
+    "dev_selected_mean_cost": 2.0304532051086426,
+    "dev_estimated_forward_ms": 9.353823015213013,
+    "dev_selected_area_counts": {
+      "2": 173,
+      "4": 188,
+      "8": 139
+    }
+  },
+  {
+    "epoch": 14,
+    "train_cross_entropy": 0.7740023193359375,
+    "dev_cross_entropy": 1.242896556854248,
+    "dev_route_accuracy": 0.3400000035762787,
+    "dev_selected_mean_native_loss": 2.9925308227539062,
+    "dev_selected_mean_cost": 2.029648780822754,
+    "dev_estimated_forward_ms": 9.354064960479736,
+    "dev_selected_area_counts": {
+      "2": 170,
+      "4": 185,
+      "8": 145
+    }
+  },
+  {
+    "epoch": 15,
+    "train_cross_entropy": 0.7501936645507813,
+    "dev_cross_entropy": 1.2366971969604492,
+    "dev_route_accuracy": 0.3540000021457672,
+    "dev_selected_mean_native_loss": 2.9925694465637207,
+    "dev_selected_mean_cost": 2.029611587524414,
+    "dev_estimated_forward_ms": 9.353594213485717,
+    "dev_selected_area_counts": {
+      "2": 175,
+      "4": 191,
+      "8": 134
+    }
+  },
+  {
+    "epoch": 16,
+    "train_cross_entropy": 0.720260986328125,
+    "dev_cross_entropy": 1.2592241764068604,
+    "dev_route_accuracy": 0.3540000021457672,
+    "dev_selected_mean_native_loss": 2.9925942420959473,
+    "dev_selected_mean_cost": 2.029615640640259,
+    "dev_estimated_forward_ms": 9.353552995681763,
+    "dev_selected_area_counts": {
+      "2": 173,
+      "4": 192,
+      "8": 135
+    }
+  },
+  {
+    "epoch": 17,
+    "train_cross_entropy": 0.6912529296875,
+    "dev_cross_entropy": 1.2681488990783691,
+    "dev_route_accuracy": 0.3540000021457672,
+    "dev_selected_mean_native_loss": 2.9909868240356445,
+    "dev_selected_mean_cost": 2.0290751457214355,
+    "dev_estimated_forward_ms": 9.353659931182861,
+    "dev_selected_area_counts": {
+      "2": 170,
+      "4": 191,
+      "8": 139
+    }
+  },
+  {
+    "epoch": 18,
+    "train_cross_entropy": 0.6704044799804687,
+    "dev_cross_entropy": 1.2794896364212036,
+    "dev_route_accuracy": 0.3400000035762787,
+    "dev_selected_mean_native_loss": 2.9898035526275635,
+    "dev_selected_mean_cost": 2.028667688369751,
+    "dev_estimated_forward_ms": 9.353648574829101,
+    "dev_selected_area_counts": {
+      "2": 176,
+      "4": 190,
+      "8": 134
+    }
+  },
+  {
+    "epoch": 19,
+    "train_cross_entropy": 0.6448233032226562,
+    "dev_cross_entropy": 1.3106023073196411,
+    "dev_route_accuracy": 0.3499999940395355,
+    "dev_selected_mean_native_loss": 2.991945743560791,
+    "dev_selected_mean_cost": 2.029339075088501,
+    "dev_estimated_forward_ms": 9.35305060005188,
+    "dev_selected_area_counts": {
+      "2": 165,
+      "4": 201,
+      "8": 134
+    }
+  },
+  {
+    "epoch": 20,
+    "train_cross_entropy": 0.6246026611328125,
+    "dev_cross_entropy": 1.327633023262024,
+    "dev_route_accuracy": 0.3499999940395355,
+    "dev_selected_mean_native_loss": 2.9914941787719727,
+    "dev_selected_mean_cost": 2.02929949760437,
+    "dev_estimated_forward_ms": 9.35412889099121,
+    "dev_selected_area_counts": {
+      "2": 160,
+      "4": 186,
+      "8": 154
+    }
+  }
+]
