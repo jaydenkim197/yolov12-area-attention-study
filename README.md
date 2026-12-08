@@ -11,6 +11,10 @@ YOLOv12-N의 P4 Attention을 변경한 두 실험의 구현과 COCO 평가 결�
 
 각 행의 결과는 해당 실험에서 실행한 G4를 기준으로 비교합니다. 백본과 검출 가중치를 고정한 전체 검증과 일부 재학습 조건을 각각의 실험 문서에서 설명합니다. PyTorch FP32, 배치 1, RTX 3090에서 측정한 시간은 이 환경의 관측값입니다.
 
+## Audit and remaining experiments
+
+[연구 검증 및 한계](analysis/research-audit.md)에서 기존 CSV의 재분석, 실험 범위 및 추가 검증 우선순위를 확인할 수 있다. `python3 analysis/audit_results.py`는 GPU 없이 공개 결과를 검산한다. 새로 추가된 Cross-Area 통합 지연시간 벤치마크는 GPU 실행이 필요하며 아직 실측 결과를 제공하지 않는다.
+
 ## Setup
 
 아래는 NVIDIA GPU가 있는 Linux 환경에서 실행하는 공통 설정입니다. 저장소 루트에서 시작한 뒤 같은 셸에서 각 실험의 명령을 실행합니다. `DEVICE`에 CUDA 장치 번호를 지정할 수 있습니다. Cross-Area의 전체 평가 코드는 파일럿과 동일한 RTX 3090을 확인합니다.
