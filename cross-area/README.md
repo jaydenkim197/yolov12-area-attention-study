@@ -124,3 +124,20 @@ done
   --states "$cross_runs/fine-states" --pilot-summary "$cross_runs/spatial/summary.json" \
   --maxpool-pilot-summary "$cross_runs/pooling/summary.json" --out "$cross_runs/finetuned"
 ~~~
+
+## 통합 지연시간 및 메모리 벤치마크 (실측 대기)
+
+기존 파일럿별 시간은 서로 다른 세션에서 측정했으므로 서로 다른 표의 절대 시간을 직접 비교하지 않는다. 전체 AP를 다시 계산하지 않고 여덟 조건을 같은 장비와 이미지, 한 세션에서 측정하는 추가 모드를 제공한다. 위 재현 명령에서 생성한 파일을 사용한다.
+
+~~~bash
+"$PY" -B -u "$cross_src/evaluate_cross_area_full.py" "${cross_args[@]}" \
+  --pilot-summary "$cross_runs/token-ablation/summary.json" --data "$COCO_PREP/coco2017.yaml" \
+  --training-summary "$cross_runs/pool-training/summary.json" \
+  --pool-state "$cross_runs/pool-training/pool_state.pt" \
+  --benchmark-only --timing-images 100 --warmup 30 --repeats 8 --timing-seed 42 \
+  --out "$cross_runs/matched-benchmark"
+~~~
+
+출력은 `benchmark.json`, `benchmark.csv`이며 각 모델의 forward/end-to-end p50·p95, CUDA peak allocated와 증가량을 포함한다. 모든 조건에 동일 scorer 파라미터가 상주하는 공용 모델을 사용하므로 절대 할당량에는 G4에서도 scorer 256개가 포함된다. 이 모드는 GPU에서 아직 실행하지 않았다.
+
+대표 개수 비교는 구획의 모양도 바뀌므로 엄밀한 개수만의 효과 또는 1D 대 2D 분할 방식 비교는 아니다. 또한 G4를 포함한 전체 검출기 fine-tuning에서 AP가 하락했으므로 학습 후 구조의 잠재적 이점을 배제할 수 없다. 경계 Recall은 객체 크기에 따라 층화한 보조 지표이며 COCO AP를 대체하지 않는다. [추가 검증 및 크기 보정 분석](../analysis/research-audit.md)
