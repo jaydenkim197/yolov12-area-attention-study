@@ -117,4 +117,6 @@ val2017 5,000장의 실제 선택 횟수로 가중 평균하면 `(1,737 × 1,280
 
 위 프로파일링에서 기존 실험의 end-to-end 차이가 어느 구간에서 발생했는지 확인한다.
 
+[후속 검증 실행 절차 및 기존 실험 감사](FOLLOW_UP.md): paired benchmark, GPU stage diagnostics, development-only cost sweep. 아직 GPU 실행 결과는 없다.
+
 ChatGPT와 OpenAI Codex를 논문·코드 이해, 실험 설계 검토, 재현 코드 작성과 결과 정리에 활용했다.
