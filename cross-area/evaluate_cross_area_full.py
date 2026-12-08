@@ -33,7 +33,14 @@ def parse_args():
     parser.add_argument("--device", required=True, help="Physical CUDA index in PCI_BUS_ID order")
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--arm", choices=NAMES, action="append", help="Limit run to these conditions")
+    parser.add_argument("--benchmark-only", action="store_true", help="Measure all requested arms in one session without repeating AP evaluation")
+    parser.add_argument("--timing-images", type=int, default=100)
+    parser.add_argument("--warmup", type=int, default=30)
+    parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--timing-seed", type=int, default=42)
     args = parser.parse_args()
+    if not 1 <= args.timing_images <= 5000 or args.warmup < 1 or args.repeats < 1:
+        parser.error("invalid timing settings")
     if not args.device.isdecimal():
         parser.error("provide one numeric CUDA GPU index")
     return args
@@ -185,6 +192,8 @@ def main():
         raise ValueError("The pinned YOLOv12-N turbo checksum changed")
     refs.update({"dataset_yaml_sha256": sha256(data_file), "annotations_sha256": sha256(annotations)})
     out.mkdir(parents=True, exist_ok=True)
+    if args.benchmark_only and any(out.iterdir()):
+        raise ValueError("Benchmark-only requires a new or empty output directory")
     summary_path = out / "summary.json"
     if not summary_path.exists() and any(out.iterdir()):
         raise ValueError("Use a new output directory or resume this runner's summary")
@@ -236,7 +245,8 @@ def main():
     ):
         raise ValueError("Expected the complete labeled val2017 split with official category order")
 
-    model = YOLO(str(weights), task="detect").model
+    detector = YOLO(str(weights), task="detect")
+    model = detector.model
     parameters = sum(parameter.numel() for parameter in model.parameters())
     model = model.to(device=device, dtype=torch.float32).eval().fuse(verbose=False)
     p4, p5 = attention_modules(model, block.AAttn)
@@ -302,6 +312,11 @@ def main():
     with torch.no_grad():
         for name, parameter in vectors.items():
             parameter.copy_(state[name])
+
+    if args.benchmark_only:
+        from benchmark_matched import benchmark_matched
+        benchmark_matched(args, detector, model, activate, coco, ids, paths, env, refs, parity, out, NAMES)
+        return
 
     run = {"environment": env, "references": refs, "parity": parity, "planned_arms": list(NAMES)}
     results = saved_arms(out)
