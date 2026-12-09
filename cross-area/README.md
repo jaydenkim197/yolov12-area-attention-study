@@ -6,121 +6,41 @@ AvgPool과 MaxPool은 projection을 거친 K와 V를 각각 요약한다. Attent
 
 ## 전체 COCO val2017 결과
 
-공식 검증 이미지 5,000장, 640×640, batch 1, RTX 3090, PyTorch 2.5.1과 CUDA 12.1에서 평가했다. FP32를 사용하고 FlashAttention과 TF32를 비활성화했다. 검출은 저자 validator, 지표는 COCO bbox evaluator로 계산했다.
+Google Colab NVIDIA T4에서 공식 검증 이미지 5,000장을 640×640, batch 1로 평가했다. PyTorch 2.5.1+cu121의 FP32를 사용했고 FlashAttention과 TF32를 껐다. 검출은 저자 validator, 지표는 COCO bbox evaluator로 계산했다. [실행 조건과 검증 기록](results/measurement-conditions.json)
 
 | 조건 | 영역당 대표 Token | mAP50–95 | G4 대비 |
 | --- | ---: | ---: | ---: |
-| G4 | 0 | 40.2809% | 기준 |
-| R1 | 1 | 40.2865% | +0.0056%p |
-| R2 | 2 | 40.2845% | +0.0035%p |
-| R4 | 4 | 40.2799% | −0.0011%p |
-| R8 | 8 | 40.2885% | +0.0076%p |
-| R16 | 16 | 40.2756% | −0.0053%p |
-| MaxPool | 1 | 29.3870% | −10.8940%p |
-| AttentionPool | 1 | 40.2883% | +0.0074%p |
+| G4 | 0 | 40.2810% | 기준 |
+| R1 | 1 | 40.2866% | +0.0056%p |
+| R2 | 2 | 40.2842% | +0.0033%p |
+| R4 | 4 | 40.2799% | -0.0011%p |
+| R8 | 8 | 40.2886% | +0.0076%p |
+| R16 | 16 | 40.2756% | -0.0054%p |
+| MaxPool | 1 | 29.3870% | -10.8940%p |
+| AttentionPool | 1 | 40.2884% | +0.0074%p |
 
-R8과 AttentionPool의 AP 차이는 G4 대비 0.01%p 이내였다. 경계 객체 18,596개에서 평균 Recall@0.50–0.95는 G4 72.3661%, AttentionPool 72.4032%였다. IoU 0.50에서는 AttentionPool이 G4보다 경계 객체 3개를 더 검출했고, 비경계 객체는 5개 적게 검출했다. [AP와 객체 크기별 지표](results/val2017-comparison.csv) · [경계 객체 Recall](results/val2017-boundary-recall.csv)
+AttentionPool의 R1 대비 AP 차이는 COCO100에서 +0.0957%p, 전체 val2017에서 +0.0018%p였다. COCO100과 val2017에 겹치는 이미지 100장의 예측은 여덟 조건에서 각각 일치했다. [객체 크기별 AP](results/val2017-comparison.csv)
 
-AttentionPool의 AvgPool(R1) 대비 AP 차이는 COCO100의 +0.0957%p에서 전체 val2017의 +0.0018%p로 줄었다. 두 세트에 모두 들어간 100장의 예측은 여덟 조건에서 각각 일치했다. 대표 Token을 여러 개 쓴 조건의 지연시간은 아래 COCO100 파일럿에서 비교했다.
+경계 객체 18,596개의 평균 Recall@0.50–0.95는 G4 72.3661%, AttentionPool 72.4032%였다. IoU 0.50에서 G4는 17,326개, AttentionPool은 17,329개를 검출했다. [전체 Boundary Recall](results/val2017-boundary-recall.csv)
 
 ## COCO100 파일럿 결과
 
 | 비교 | 관찰 |
 | --- | --- |
-| AvgPool과 MaxPool | AvgPool의 mAP50–95는 G4 대비 −0.0012%p, MaxPool은 −14.0829%p였다. Forward p50은 각각 +3.026%, +3.080%였다. [측정값](results/coco100-pooling.csv) |
-| SpatialAvgPool | 각 영역을 2×2로 구획해 \(R=4\)를 적용했다. 타 영역 Token에 대한 Attention 합계는 AvgPool의 0.1921%에서 0.8485%로 늘었고, AP는 0.0319%p 낮았다. [측정값](results/coco100-spatial.csv) |
-| 대표 Token 개수 | R16의 AP는 52.5813%로 G4 대비 +0.0409%p였고, Forward p50은 10.4219 ms에서 10.8218 ms로 늘었다. [측정값](results/coco100-token-count.csv) · [경계 분석](results/coco100-boundary-recall.csv) |
-| 학습한 AttentionPool | AvgPool 대비 AP는 +0.0957%p였고 AP Small은 −0.3194%p였다. Forward p50은 10.8553 ms에서 12.5677 ms로 늘었다. [측정값](results/coco100-attention-pooling.csv) |
-| 동일 조건 Fine-tuning | 3 epoch 후 G4는 38.7327%, AvgPool은 42.2877%, MaxPool은 39.2476%, SpatialAvgPool은 41.9652%였다. AvgPool은 Fine-tuning한 G4보다 3.5550%p 높았고 자체 학습 전보다 10.2515%p 낮았다. [측정값](results/coco100-finetuned.csv) |
+| AvgPool과 MaxPool | G4 대비 mAP는 각각 −0.0012%p, −14.0829%p였다. Forward p50은 G4 18.1203 ms, AvgPool 18.8993 ms, MaxPool 25.7165 ms였다. [측정값](results/coco100-pooling.csv) |
+| SpatialAvgPool | 2×2 구획의 R4는 R1 대비 타 영역 Attention 합을 0.1921%에서 0.8485%로 높였다. Token당 평균은 0.0640%에서 0.0707%로 증가했고, mAP는 0.0320%p 낮았다. [측정값](results/coco100-spatial.csv) |
+| 대표 Token 개수 | R16의 mAP는 52.5813%로 G4 대비 +0.0409%p였다. [측정값](results/coco100-token-count.csv) · [Boundary Recall](results/coco100-boundary-recall.csv) |
+| 학습한 AttentionPool | 개발 세트에서 선택한 Scorer는 epoch 2였다. AvgPool 대비 mAP는 +0.0957%p, AP Small은 −0.3194%p였다. Forward p50은 AvgPool 19.0115 ms, AttentionPool 21.2171 ms였다. [측정값](results/coco100-attention-pooling.csv) |
+| 동일 조건 Fine-tuning | 3 epoch 후 mAP는 G4 39.1382%, AvgPool 41.4491%, MaxPool 41.4054%, SpatialAvgPool 39.9652%였다. [측정값](results/coco100-finetuned.csv) |
 
-[대표 K/V 교차 실험 및 G4 BatchNorm 진단](results/diagnostics.md)에서 성능 변화의 원인을 별도로 점검했다. 표의 지연은 COCO100에서 측정한 값이다. 워밍업 30회 후 같은 100장을 3회 측정했다. Forward는 GPU 입력 준비 이후 모델 출력까지이며, End-to-end는 메모리에 로드된 이미지의 LetterBox부터 CPU 검출 결과까지다.
+대표 Token을 끈 코드와 원본 G4의 검출 헤드 출력을 20장에서 비교했다. 허용 오차는 atol·rtol 각각 1e−5였고 최대 절대 오차는 0이었다. [K/V 교차 실험과 G4 BatchNorm 진단](results/diagnostics.md)
+
+지연시간은 COCO100에서 워밍업 30회 후 같은 100장을 3회 측정했다. Forward는 GPU 입력 준비 이후 모델 출력까지이며, End-to-end는 메모리에 로드된 이미지의 LetterBox부터 CPU 검출 결과까지다. G4 Forward p50은 실험 단계별로 달랐으므로 같은 CSV 안에서 관측값을 비교한다.
 
 ## 재현
 
-[루트 준비 절차](../README.md)에서 Bash 변수와 COCO 데이터를 준비한다. 이 순서는 `$COCO_PREP/coco100.yaml`, `$COCO_PREP/coco2017.yaml`, `$COCO_PREP/coco/{dev,selector_train}`을 사용한다. AttentionPool 학습과 Fine-tuning에는 별도로 추출한 Dev 500장과 학습 2,000장이 필요하다. 스크립트가 검사하는 비교 조건에 맞춰 같은 RTX 3090 물리 인덱스와 가중치를 모든 단계에 쓰고, 각 단계는 해당 기기에서 생성한 요약 파일을 다음 단계에 넘긴다. 다른 곳에서 복사한 요약에는 원래 절대 경로와 기기 번호가 남아 있을 수 있다.
+1. Colab에서 [T4 재현 노트북](https://colab.research.google.com/github/jaydenkim197/yolov12-area-attention-study/blob/main/cross-area/cross_area_t4_colab.ipynb)을 열고 런타임의 하드웨어 가속기로 T4 GPU를 선택한다. [노트북 파일](cross_area_t4_colab.ipynb)
+2. 전체 셀을 위에서부터 실행한다. 노트북이 저자 코드와 체크포인트를 확인하고 seed 42로 같은 COCO 분할을 준비한다. 이후 T4 파일럿, 진단, 학습, val2017 평가를 실행한다.
+3. 내보내기 셀에서 생성한 ZIP과 단계별 완료 기록을 확인한다. 이 게시본은 17개 단계가 완료된 실행에서 생성했다.
 
-저자 코드 revision은 `64d5ffc6db35a1bde446689ab8450ecd43475e00`, `yolov12n-turbo.pt`의 SHA-256은 `37080c2891b94c62998f0bfb552dd70c32f9f2ee36618b9e7b3da49b49e150ac`이다. Python 환경에는 저자 YOLOv12의 의존성, Torch, NumPy, OpenCV, pycocotools가 필요하다.
-
-### 1. 원본 동등성과 초기 Pooling 비교
-
-대표 Token을 끈 코드와 원본 G4의 검출 헤드 출력을 20장에서 검사한다. 동등성 검사를 통과하면 같은 COCO100에서 G4, AvgPool, MaxPool을 측정한다.
-
-~~~bash
-set -euo pipefail
-cross_src="$STUDY_ROOT/cross-area"
-cross_runs="$RUN_ROOT/cross-area"
-cross_args=(--repo "$AUTHOR_REPO" --helpers "$STUDY_ROOT/adaptive" --device "${DEVICE:-0}")
-cross_val_json="$RUN_ROOT/data/coco/annotations/instances_val2017.json"
-cross_val=(--weights "$WEIGHTS" --data "$COCO_PREP/coco100.yaml" --annotations "$cross_val_json")
-mkdir -p "$cross_runs"
-export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4
-
-"$PY" -B -u "$cross_src/run_cross_area.py" "${cross_args[@]}" "${cross_val[@]}" \
-  --out "$cross_runs/pooling"
-"$PY" -B "$cross_src/report_results.py" "$cross_runs/pooling/summary.json"
-~~~
-
-### 2. 공간 구획과 대표 Token 개수 비교
-
-~~~bash
-"$PY" -B -u "$cross_src/run_cross_area.py" "${cross_args[@]}" "${cross_val[@]}" \
-  --experiment spatial --pilot-summary "$cross_runs/pooling/summary.json" \
-  --out "$cross_runs/spatial"
-"$PY" -B "$cross_src/spatial_report.py" "$cross_runs/spatial/summary.json"
-
-"$PY" -B -u "$cross_src/evaluate_token_ablation.py" "${cross_args[@]}" \
-  --pilot-summary "$cross_runs/spatial/summary.json" --out "$cross_runs/token-ablation"
-~~~
-
-### 3. AttentionPool 학습 및 검증
-
-Scorer를 train2017 학습 2,000장으로 학습한다. 별도 개발 500장의 loss로 3 epoch 중 체크포인트를 선택한다.
-
-~~~bash
-train_split="$COCO_PREP/coco/selector_train"
-dev_split="$COCO_PREP/coco/dev"
-cross_train=(--weights "$WEIGHTS"
-  --train-manifest "$train_split/images.json" --train-annotations "$train_split/instances_train2017.json"
-  --dev-manifest "$dev_split/images.json" --dev-annotations "$dev_split/instances_train2017.json")
-
-"$PY" -B -u "$cross_src/train_attention_pooling.py" "${cross_args[@]}" "${cross_train[@]}" \
-  --pilot-summary "$cross_runs/spatial/summary.json" --out "$cross_runs/pool-training"
-"$PY" -B -u "$cross_src/evaluate_attention_pooling.py" "${cross_args[@]}" \
-  --pilot-summary "$cross_runs/spatial/summary.json" \
-  --training-summary "$cross_runs/pool-training/summary.json" \
-  --pool-state "$cross_runs/pool-training/pool_state.pt" --out "$cross_runs/pool-eval"
-
-"$PY" -B -u "$cross_src/boundary_object_recall.py" \
-  --summary "$cross_runs/token-ablation/summary.json" \
-  --reference-summary "$cross_runs/pool-eval/summary.json" --out "$cross_runs/token-ablation/boundary"
-~~~
-
-### 4. 전체 검증 및 경계 객체 분석
-
-모든 조건을 공식 val2017 5,000장에서 평가한다. 경계 객체는 640×640 LetterBox 좌표로 변환한 비군중 GT box가 \(y=160,320,480\) 중 하나를 가로지르는 경우다. COCO 매칭을 수행한 뒤 경계 여부와 COCO 객체 크기로 Recall을 집계한다.
-
-~~~bash
-"$PY" -B -u "$cross_src/evaluate_cross_area_full.py" "${cross_args[@]}" \
-  --pilot-summary "$cross_runs/token-ablation/summary.json" --data "$COCO_PREP/coco2017.yaml" \
-  --training-summary "$cross_runs/pool-training/summary.json" \
-  --pool-state "$cross_runs/pool-training/pool_state.pt" --out "$cross_runs/val2017"
-
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 "$PY" -B -u \
-  "$cross_src/boundary_object_recall.py" --summary "$cross_runs/val2017/summary.json" \
-  --workers 8 --out "$cross_runs/val2017/boundary"
-~~~
-
-### 추가 진단과 Fine-tuning
-
-~~~bash
-"$PY" -B -u "$cross_src/diagnose_cross_area.py" "${cross_args[@]}" \
-  --pilot-summary "$cross_runs/pooling/summary.json" --out "$cross_runs/pooling-diagnosis"
-
-for arm in G4 AvgPool MaxPool SpatialAvgPool; do
-  "$PY" -B -u "$cross_src/finetune_cross_area.py" "${cross_args[@]}" "${cross_train[@]}" \
-    --epochs 3 --batch-size 8 --seed 42 --arm "$arm" --out "$cross_runs/fine-states/$arm"
-done
-"$PY" -B -u "$cross_src/evaluate_finetuned.py" "${cross_args[@]}" \
-  --states "$cross_runs/fine-states" --pilot-summary "$cross_runs/spatial/summary.json" \
-  --maxpool-pilot-summary "$cross_runs/pooling/summary.json" --out "$cross_runs/finetuned"
-~~~
+실행 환경은 Python 3.12.3, CUDA 12.1, NVIDIA 드라이버 580.82.07이었다. 실험은 [저자 구현](https://github.com/sunsmarterjie/yolov12/tree/64d5ffc6db35a1bde446689ab8450ecd43475e00)과 [turbo 체크포인트](https://github.com/sunsmarterjie/yolov12/releases/tag/turbo)를 사용했다. 논문 Table 1의 YOLOv12-N T4 지연시간 1.62 ms는 TensorRT FP16 조건의 참고값이다. [체크포인트와 데이터 SHA-256](results/measurement-conditions.json)

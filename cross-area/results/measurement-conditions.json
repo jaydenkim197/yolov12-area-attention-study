@@ -1,0 +1,117 @@
+{
+  "run_date_kst": "2026-12-09",
+  "cross_replay": {
+    "hardware": {
+      "index": "0",
+      "name": "Tesla T4",
+      "driver": "580.82.07",
+      "memory_mib": 15360
+    },
+    "backend": "PyTorch",
+    "precision": "FP32",
+    "input": [
+      640,
+      640
+    ],
+    "eval_batch_size": 1,
+    "flash_attention": false,
+    "tf32": false,
+    "split_seed": 42,
+    "train_seed": 42,
+    "train_batch_size": 8,
+    "epochs": 3,
+    "pilot_warmup": 30,
+    "pilot_repeats": 3,
+    "pilot_images_per_repeat": 100
+  },
+  "software": {
+    "python": "3.12.3",
+    "torch": "2.5.1+cu121",
+    "vision": "0.20.1+cu121",
+    "cuda": "12.1",
+    "cudnn": 90100,
+    "gpu": "Tesla T4",
+    "compute_capability": [
+      7,
+      5
+    ],
+    "matplotlib_backend": "Agg",
+    "packages": {
+      "numpy": "2.2.6",
+      "huggingface_hub": "0.36.2",
+      "pycocotools": "2.0.11",
+      "opencv-python": "5.1.0.95",
+      "matplotlib": "3.11.2",
+      "pillow": "13.0.0"
+    }
+  },
+  "data_provenance": {
+    "seed": 42,
+    "image_ids_sha256": {
+      "full": "650f780b44aa5a9b65c66ecb0a7ea5345919bb427ea4e6ef8dd42bd3083351b8",
+      "pilot": "a457cc4f118eeddb2447ba39b00fa1c65ff2701fc1f1bbe35df7866d11812783",
+      "train": "e81a6d2cc9ff283ec81859e93a6e7e7fa6487f137aa0d760c5bcf04a71a3c3a2",
+      "dev": "d038f35fd552f7fa2353fdfc9150d823f0bb5cc1965ef2e4a3c662f32073dd8a"
+    },
+    "val2017_images": 5000,
+    "annotation_sha256": "e8c7f7908f1d7278341fae127d0da654f102f11bd7b21d8aeefa635b8c810b6f",
+    "weights_sha256": "37080c2891b94c62998f0bfb552dd70c32f9f2ee36618b9e7b3da49b49e150ac"
+  },
+  "author_code_commit": "64d5ffc6db35a1bde446689ab8450ecd43475e00",
+  "notebook_sha256": "6ebfb0a13d370ad901c0d754286ee803d6201f736b3c6c9f020a8e7524ace5e0",
+  "g4_output_parity": {
+    "passed": true,
+    "rtol": 1e-05,
+    "atol": 1e-05,
+    "image_count": 20,
+    "max_abs_error": 0.0
+  },
+  "val2017_pilot_prediction_overlap": {
+    "G4": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "R1": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "R2": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "R4": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "R8": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "R16": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "MaxPool": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "AttentionPool": {
+      "image_count": 100,
+      "matching_image_count": 100
+    }
+  },
+  "completed_stage_count": 17,
+  "paper_reference": {
+    "hardware": "NVIDIA T4",
+    "backend": "TensorRT",
+    "precision": "FP16",
+    "input": [
+      640,
+      640
+    ],
+    "model": "YOLOv12-N",
+    "published_latency_ms": 1.62,
+    "source": "YOLOv12 NeurIPS 2025 §3.1, Table 1",
+    "official_engine_replay": "tracked separately in the Adaptive work"
+  }
+}

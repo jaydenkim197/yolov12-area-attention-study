@@ -7,13 +7,13 @@ YOLOv12-N의 P4 Attention을 변경한 두 실험의 구현과 COCO 평가 결�
 | 실험 | COCO val2017 5,000장 mAP50–95 | 관찰 |
 |---|---:|---|
 | Adaptive | 고정 L=4 40.2877%, Selector 40.2840% | 정확도는 거의 같았고, 동일 입력의 Forward p50은 9.196 ms에서 9.749 ms로 증가했습니다. |
-| Cross-Area | G4 40.2809%, R8 40.2885%, AttentionPool 40.2883% | R8과 AttentionPool의 G4 대비 차이는 각각 +0.0076%p, +0.0074%p였습니다. |
+| Cross-Area | G4 40.2810%, R8 40.2886%, AttentionPool 40.2884% | Colab T4에서 R8과 AttentionPool은 G4 대비 각각 +0.0076%p, +0.0074%p였습니다. |
 
-각 행의 결과는 해당 실험에서 실행한 G4를 기준으로 비교합니다. 백본과 검출 가중치를 고정한 전체 검증과 일부 재학습 조건을 각각의 실험 문서에서 설명합니다. PyTorch FP32, 배치 1, RTX 3090에서 측정한 시간은 이 환경의 관측값입니다.
+각 행의 결과는 해당 실험에서 실행한 G4를 기준으로 비교합니다. 백본과 검출 가중치를 고정한 전체 검증과 일부 재학습 조건을 각각의 실험 문서에서 설명합니다. 두 실험은 PyTorch FP32, 배치 1로 측정했습니다. Adaptive 결과는 RTX 3090, Cross-Area 결과는 Colab T4에서 얻었습니다.
 
 ## Setup
 
-아래는 NVIDIA GPU가 있는 Linux 환경에서 실행하는 공통 설정입니다. 저장소 루트에서 시작한 뒤 같은 셸에서 각 실험의 명령을 실행합니다. `DEVICE`에 CUDA 장치 번호를 지정할 수 있습니다. Cross-Area의 전체 평가 코드는 파일럿과 동일한 RTX 3090을 확인합니다.
+Cross-Area T4는 [Colab 재현 노트북](cross-area/README.md#재현)에서 실행합니다. 아래는 NVIDIA GPU가 있는 Linux 환경에서 Adaptive 실험을 준비하는 절차입니다. 저장소 루트의 같은 셸에서 설정과 실험 명령을 실행하고, `DEVICE`에 CUDA 장치 번호를 지정합니다.
 
 ```bash
 export STUDY_ROOT="$PWD"

@@ -8,7 +8,7 @@
   "model": "YOLOv12-N turbo",
   "author_code_commit": "64d5ffc6db35a1bde446689ab8450ecd43475e00",
   "checkpoint_sha256": "37080c2891b94c62998f0bfb552dd70c32f9f2ee36618b9e7b3da49b49e150ac",
-  "gpu": "NVIDIA GeForce RTX 3090",
+  "gpu": "Tesla T4",
   "precision": "PyTorch FP32 with TF32 disabled",
   "flash_attention": false,
   "input_size": [
@@ -29,28 +29,28 @@
   "results": {
     "observation_count": 400,
     "aggregation": "Arithmetic mean of the relative L2 ratios across 100 images and four P4 blocks, with equal weight per image-block pair.",
-    "relative_l2_mean": 0.0016719647653189896,
-    "relative_l2_mean_pct": 0.16719647653189895,
+    "relative_l2_mean": 0.0016719637965798028,
+    "relative_l2_mean_pct": 0.1671963796579803,
     "per_p4_block_means": [
       {
         "block": 1,
         "observations": 100,
-        "relative_l2_mean": 0.0025255207472946496
+        "relative_l2_mean": 0.0025255176995415242
       },
       {
         "block": 2,
         "observations": 100,
-        "relative_l2_mean": 0.0006276521884137765
+        "relative_l2_mean": 0.0006276520618121139
       },
       {
         "block": 3,
         "observations": 100,
-        "relative_l2_mean": 0.0031473654718138276
+        "relative_l2_mean": 0.003147364805918187
       },
       {
         "block": 4,
         "observations": 100,
-        "relative_l2_mean": 0.0003873206537537044
+        "relative_l2_mean": 0.00038732061904738657
       }
     ]
   },
@@ -59,9 +59,10 @@
     "limits": "The probe holds the input feature tensors fixed. Detector AP and runs with each variant carrying its own upstream features are separate measurements."
   },
   "reproduction": {
-    "instructions": "Run the diagnose_cross_area.py command in cross-area/README.md. In its attention_observations.json output, choose feature_path G4 and variant avg, then average attention_output_relative_l2 over the 400 records.",
+    "instructions": "Run the K/V diagnosis stage in cross-area/cross_area_t4_colab.ipynb. In attention_observations.json, select feature_path G4 and variant avg, then average attention_output_relative_l2 over the 400 records.",
     "references": [
       "cross-area/README.md",
+      "cross-area/cross_area_t4_colab.ipynb",
       "cross-area/diagnose_cross_area.py",
       "cross-area/attention_diagnostics.py",
       "cross-area/results/diagnostics.md",
