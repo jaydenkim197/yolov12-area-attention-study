@@ -1,0 +1,120 @@
+{
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "driver": "560.35.05",
+  "python": "3.12.16",
+  "torch": "2.5.1+cu121",
+  "cuda": "12.1",
+  "precision": "FP32 (TF32 disabled)",
+  "flash_attention": false,
+  "batch": 1,
+  "imgsz": 640,
+  "attention_backend": "explicit PyTorch QK, stable softmax and AV",
+  "checkpoint_sha256": "37080c2891b94c62998f0bfb552dd70c32f9f2ee36618b9e7b3da49b49e150ac",
+  "p4": [
+    {
+      "channels": 64,
+      "height": 40,
+      "width": 40,
+      "areas": 4,
+      "heads": 2,
+      "head_dim": 32
+    },
+    {
+      "channels": 64,
+      "height": 40,
+      "width": 40,
+      "areas": 4,
+      "heads": 2,
+      "head_dim": 32
+    },
+    {
+      "channels": 64,
+      "height": 40,
+      "width": 40,
+      "areas": 4,
+      "heads": 2,
+      "head_dim": 32
+    },
+    {
+      "channels": 64,
+      "height": 40,
+      "width": 40,
+      "areas": 4,
+      "heads": 2,
+      "head_dim": 32
+    }
+  ],
+  "p5_areas": [
+    1,
+    1,
+    1,
+    1
+  ],
+  "timing": {
+    "seed": 42,
+    "warmup_per_arm_and_scope": 30,
+    "samples_per_repeat": 100,
+    "repeats": 3,
+    "rotating_arm_order": true,
+    "cuda_synchronization": true
+  },
+  "validation_postprocess": {
+    "conf": 0.001,
+    "iou": 0.7,
+    "max_det": 300
+  },
+  "end_to_end_postprocess": {
+    "conf": 0.25,
+    "iou": 0.7,
+    "max_det": 300
+  },
+  "parameter_convention": "YOLOv12 model parameters before Conv-BN fusion",
+  "flops_convention": "640x640 batch-1 fused forward, PyTorch profiler Conv2d and matrix-multiply FLOPs (multiply and add count separately) plus arithmetic for AvgPool. Common elementwise, softmax, and memory operations excluded. MaxPool comparisons reported separately.",
+  "author_code_commit": "64d5ffc6db35a1bde446689ab8450ecd43475e00",
+  "prior_public_result_commit": "76a40d4244c51a9e12168cf6928d61b6ab07a5d8",
+  "validation_image_counts": {
+    "coco100": 100,
+    "val2017": 5000
+  },
+  "g4_output_parity": {
+    "passed": true,
+    "atol": 1e-05,
+    "rtol": 1e-05,
+    "max_abs_error": 0.0,
+    "image_count": 20
+  },
+  "val2017_pilot_prediction_overlap": {
+    "G4": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "R1": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "R2": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "R4": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "R8": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "R16": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "MaxPool": {
+      "image_count": 100,
+      "matching_image_count": 100
+    },
+    "AttentionPool": {
+      "image_count": 100,
+      "matching_image_count": 100
+    }
+  }
+}

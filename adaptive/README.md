@@ -120,7 +120,7 @@ val2017 5,000장의 실제 선택 횟수로 가중 평균하면 `(1,568 × 1,280
 | 고정 L=8 | 40.2055 | 9.261 | 15.452 |
 | 학습형 Selector | 40.2840 | 9.749 | 15.801 |
 
-RTX 3090에서 Selector는 `L=2·4·8`을 각각 1,737장, 1,771장, 1,492장에서 선택했다. 5,000장 기준 head당 점수 개수의 가중 평균은 766,848개이며, 고정 G4 대비 **19.82%** 증가했다. [동일 입력 비교표](results/rtx3090/matched_timing_comparison.csv) · [RTX 3090 전체 공개 결과](results/rtx3090/)
+RTX 3090에서 Selector는 `L=2·4·8`을 각각 1,737장, 1,771장, 1,492장에서 선택했다. 5,000장 기준 head당 점수 개수의 가중 평균은 766,848개이며, 고정 G4 대비 **19.82%** 증가했다. [동일 입력 비교표](results/rtx3090/matched_timing_comparison.csv) · [RTX 3090 전체 공개 결과](results/rtx3090/README.md)
 
 원래 고정 경로 CSV의 지연시간에는 독립 측정(seed 42)을 사용했다. 위 표의 지연시간은 학습형 평가와 동일한 입력을 사용한 seed 0 측정이다. [고정 경로 CSV](results/rtx3090/fixed_area_results.csv) · [전후 교차 측정](results/rtx3090/paired_timing_crosscheck.json) · [두 장비의 공통 이미지 ID](results/image_ids/)
 

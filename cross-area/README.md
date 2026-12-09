@@ -4,24 +4,28 @@ YOLOv12-N turbo의 P4에 다른 영역의 요약 정보를 더해 검출 성능�
 
 AvgPool과 MaxPool은 projection을 거친 K와 V를 각각 요약한다. AttentionPool은 P4의 각 AAttn에서 64채널 K에 bias 없는 Linear scorer를 적용하고, 영역 내부 Softmax 가중치로 K와 V를 합산한다. Scorer 가중치 256개를 0으로 초기화해 평균과 같은 출력에서 시작한다. 학습 시 검출기 가중치와 BatchNorm 상태를 고정했다.
 
-## Colab T4 전체 COCO val2017 결과
+[RTX 3090 실험표·학습 기록·재현 명령](results/rtx3090/README.md)
 
-Google Colab NVIDIA T4에서 공식 검증 이미지 5,000장을 640×640, batch 1로 평가했다. PyTorch 2.5.1+cu121의 FP32를 사용했고 FlashAttention과 TF32를 껐다. 검출은 저자 validator, 지표는 COCO bbox evaluator로 계산했다. [실행 조건과 검증 기록](results/measurement-conditions.json)
+## 전체 COCO val2017 결과
 
-| 조건 | 영역당 대표 Token | mAP50–95 | G4 대비 |
-| --- | ---: | ---: | ---: |
-| G4 | 0 | 40.2810% | 기준 |
-| R1 | 1 | 40.2866% | +0.0056%p |
-| R2 | 2 | 40.2842% | +0.0033%p |
-| R4 | 4 | 40.2799% | -0.0011%p |
-| R8 | 8 | 40.2886% | +0.0076%p |
-| R16 | 16 | 40.2756% | -0.0054%p |
-| MaxPool | 1 | 29.3870% | -10.8940%p |
-| AttentionPool | 1 | 40.2884% | +0.0074%p |
+두 실행에서 같은 공식 검증 이미지 5,000장을 640×640, batch 1로 평가했다. PyTorch 2.5.1+cu121의 FP32를 사용했고 FlashAttention과 TF32를 껐다. 검출은 저자 validator, 지표는 COCO bbox evaluator로 계산했다. [RTX 3090 실행 조건](results/rtx3090/measurement-conditions.json) · [Colab T4 실행 조건](results/measurement-conditions.json)
 
-AttentionPool의 R1 대비 AP 차이는 COCO100에서 +0.0957%p, 전체 val2017에서 +0.0018%p였다. COCO100과 val2017에 겹치는 이미지 100장의 예측은 여덟 조건에서 각각 일치했다. [객체 크기별 AP](results/val2017-comparison.csv)
+| 조건 | 영역당 대표 Token | RTX 3090 mAP50–95 | Colab T4 mAP50–95 | T4의 G4 대비 |
+| --- | ---: | ---: | ---: | ---: |
+| G4 | 0 | 40.2809% | 40.2810% | 기준 |
+| R1 | 1 | 40.2865% | 40.2866% | +0.0056%p |
+| R2 | 2 | 40.2845% | 40.2842% | +0.0033%p |
+| R4 | 4 | 40.2799% | 40.2799% | -0.0011%p |
+| R8 | 8 | 40.2885% | 40.2886% | +0.0076%p |
+| R16 | 16 | 40.2756% | 40.2756% | -0.0054%p |
+| MaxPool | 1 | 29.3870% | 29.3870% | -10.8940%p |
+| AttentionPool | 1 | 40.2883% | 40.2884% | +0.0074%p |
 
-경계 객체 18,596개의 평균 Recall@0.50–0.95는 G4 72.3661%, AttentionPool 72.4032%였다. IoU 0.50에서 G4는 17,326개, AttentionPool은 17,329개를 검출했다. [전체 Boundary Recall](results/val2017-boundary-recall.csv)
+여덟 조건의 장비 간 mAP 차이는 최대 0.000239%p였다. 아래 파일럿과 Fine-tuning 수치는 Colab T4에서 별도로 실행한 결과다.
+
+Colab T4에서 AttentionPool의 R1 대비 AP 차이는 COCO100에서 +0.0957%p, 전체 val2017에서 +0.0018%p였다. COCO100과 val2017에 겹치는 이미지 100장의 예측은 여덟 조건에서 각각 일치했다. [RTX 3090 객체 크기별 AP](results/rtx3090/val2017-comparison.csv) · [Colab T4 객체 크기별 AP](results/val2017-comparison.csv)
+
+두 실행에서 경계 객체 18,596개의 평균 Recall@0.50–0.95는 G4 72.3661%, AttentionPool 72.4032%였다. IoU 0.50에서 G4는 17,326개, AttentionPool은 17,329개를 검출했다. [RTX 3090 Boundary Recall](results/rtx3090/val2017-boundary-recall.csv) · [Colab T4 Boundary Recall](results/val2017-boundary-recall.csv)
 
 ## Colab T4 COCO100 파일럿 결과
 
@@ -37,13 +41,9 @@ AttentionPool의 R1 대비 AP 차이는 COCO100에서 +0.0957%p, 전체 val2017�
 
 지연시간은 COCO100에서 워밍업 30회 후 같은 100장을 3회 측정했다. Forward는 GPU 입력 준비 이후 모델 출력까지이며, End-to-end는 메모리에 로드된 이미지의 LetterBox부터 CPU 검출 결과까지다. G4 Forward p50은 실험 단계별로 달랐으므로 같은 CSV 안에서 관측값을 비교한다.
 
-## RTX 3090 결과
-
-RTX 3090에서 PyTorch 2.5.1과 CUDA 12.1, FP32, 640×640, batch 1로 COCO val2017 5,000장을 평가했다. G4, R8, AttentionPool의 mAP50–95는 각각 40.2809%, 40.2885%, 40.2883%였다. [전체 AP](results/rtx3090/val2017-comparison.csv) · [전체 Boundary Recall](results/rtx3090/val2017-boundary-recall.csv)
-
-COCO100 파일럿, Fine-tuning, AttentionPool, K/V 및 BatchNorm 진단을 포함한 기존 결과 10개를 공개한다. [RTX 3090 결과 전체](results/rtx3090/) · [RTX 3090 재현 절차](https://github.com/jaydenkim197/yolov12-area-attention-study/blob/76a40d4244c51a9e12168cf6928d61b6ab07a5d8/cross-area/README.md#재현)
-
 ## 재현
+
+RTX 3090의 명령은 [RTX 3090 재현 절차](results/rtx3090/README.md#재현)에 정리했다. Colab T4에서는 아래 순서로 실행한다.
 
 1. Colab에서 [T4 재현 노트북](https://colab.research.google.com/github/jaydenkim197/yolov12-area-attention-study/blob/main/cross-area/cross_area_t4_colab.ipynb)을 열고 런타임의 하드웨어 가속기로 T4 GPU를 선택한다. [노트북 파일](cross_area_t4_colab.ipynb)
 2. 전체 셀을 위에서부터 실행한다. 노트북이 저자 코드와 체크포인트를 확인하고 seed 42로 같은 COCO 분할을 준비한다. 이후 T4 파일럿, 진단, 학습, val2017 평가를 실행한다.
