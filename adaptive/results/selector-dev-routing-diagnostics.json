@@ -17,30 +17,30 @@
   "p5_area": 1,
   "routing_cost": {
     "formula": "detection_loss(L) / mean_train_G4_loss + lambda * forward_p50_ms(L) / forward_p50_ms(4)",
-    "mean_train_G4_loss": 2.912126302719116,
+    "mean_train_G4_loss": 2.9120616912841797,
     "loss_normalization_split": "COCO train2017 selector training subset (2,000 images)",
     "forward_p50_ms": {
-      "2": 9.362215995788574,
       "4": 9.33503532409668,
+      "2": 9.362215995788574,
       "8": 9.36878776550293
     },
-    "tie_break": "Choose the lower measured Forward p50, then the smaller L."
+    "tie_break": "Choose the lower measured Forward p50, then the smaller L.",
+    "forward_timing_source": "Original RTX 3090 cost table retained for Selector labels"
   },
   "results": {
     "lambda_0_counts": {
-      "2": 189,
+      "2": 190,
       "4": 127,
-      "8": 184
+      "8": 183
     },
     "lambda_1_counts": {
-      "2": 171,
-      "4": 169,
+      "2": 169,
+      "4": 171,
       "8": 160
     },
     "changed_route_count": 44,
     "changed_route_fraction": 0.088,
-    "lambda_1_routes_matching_saved_development_labels": 500,
-    "lambda_1_median_gap_between_two_lowest_costs": 0.00933331478687549,
+    "lambda_1_median_gap_between_two_lowest_costs": 0.009596280393196599,
     "transition_matrix": {
       "lambda_0_areas": [
         2,
@@ -55,7 +55,7 @@
       "image_counts": [
         [
           169,
-          20,
+          21,
           0
         ],
         [
@@ -64,8 +64,8 @@
           0
         ],
         [
-          2,
-          22,
+          0,
+          23,
           160
         ]
       ]
@@ -73,7 +73,7 @@
   },
   "interpretation": {
     "scope": "Development-set route labels with and without the fixed Forward timing term.",
-    "oracle_distinction": "The separate selector development Oracle in selector_dev_oracle.json uses the development split G4 mean as its loss normalizer.",
+    "oracle_distinction": "The eight-candidate development Oracle uses the development G4 mean and T4 timing. Selector labels use the training G4 mean and retained cost table.",
     "limits": "The experiment uses measured per-route timing medians and a single development split. Inference latency and validation AP require separate measurements."
   },
   "reproduction": {
@@ -84,8 +84,8 @@
       "adaptive/train_area_selector.py",
       "adaptive/results/image_ids/dev_image_ids.txt",
       "adaptive/results/selector_area_costs.json",
-      "adaptive/results/selector_training_summary.json",
-      "adaptive/results/selector_dev_oracle.json"
+      "adaptive/results/selector_training_summary.json"
     ]
-  }
+  },
+  "gpu": "Tesla T4"
 }

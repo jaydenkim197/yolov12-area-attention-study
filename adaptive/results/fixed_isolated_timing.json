@@ -1,0 +1,299 @@
+{
+  "gpu": "Tesla T4",
+  "seed": 42,
+  "settings": {
+    "warmup": 30,
+    "samples": 100,
+    "repeats": 3
+  },
+  "image_ids": [
+    107554,
+    21167,
+    260657,
+    230166,
+    210299,
+    134322,
+    98520,
+    517687,
+    83531,
+    563470,
+    400573,
+    27620,
+    25228,
+    89648,
+    205647,
+    219440,
+    477805,
+    573258,
+    22705,
+    533145,
+    186632,
+    517056,
+    397681,
+    207306,
+    426372,
+    562243,
+    263299,
+    5529,
+    154000,
+    401250,
+    322895,
+    262938,
+    150649,
+    201775,
+    319617,
+    98392,
+    88848,
+    360137,
+    92177,
+    341681,
+    326128,
+    575243,
+    249180,
+    39405,
+    437351,
+    508730,
+    121673,
+    358427,
+    75612,
+    523957,
+    278749,
+    343803,
+    550714,
+    181666,
+    64898,
+    41990,
+    214205,
+    274272,
+    76731,
+    219578,
+    97278,
+    360325,
+    263068,
+    430875,
+    346638,
+    156372,
+    350833,
+    337055,
+    195754,
+    252294,
+    66771,
+    580418,
+    163562,
+    507042,
+    230008,
+    157138,
+    439994,
+    359833,
+    255718,
+    529528,
+    206411,
+    307145,
+    51738,
+    215259,
+    27768,
+    297578,
+    378453,
+    252776,
+    61418,
+    197388,
+    540414,
+    297085,
+    199236,
+    473118,
+    374551,
+    436883,
+    137727,
+    249643,
+    231549,
+    533206
+  ],
+  "arms": [
+    {
+      "p4_area": 4,
+      "timing": {
+        "mean_ms": 16.42734942334452,
+        "p50_ms": 14.113258361816406,
+        "p95_ms": 24.827558517456055,
+        "per_repeat": [
+          {
+            "mean_ms": 20.65671138002017,
+            "p50_ms": 20.13817024230957,
+            "p95_ms": 27.923336029052734
+          },
+          {
+            "mean_ms": 14.20771761001106,
+            "p50_ms": 13.800296783447266,
+            "p95_ms": 15.638532638549805
+          },
+          {
+            "mean_ms": 14.417619280002327,
+            "p50_ms": 13.91746711730957,
+            "p95_ms": 16.666179656982422
+          }
+        ],
+        "scope": "synchronous forward wall time, batch 1, input transfer completed before timer starts",
+        "memory_scope": "PyTorch CUDA allocated memory for model, one prepared input and forward intermediates; increment relative to post-warmup allocation",
+        "distinct_images": 100,
+        "gpu_peak_allocated_mib": 79.5361328125,
+        "gpu_peak_increment_mib": 23.2060546875
+      },
+      "end_to_end_timing": {
+        "mean_ms": 32.052582410005925,
+        "p50_ms": 29.753101348876953,
+        "p95_ms": 45.03874206542969,
+        "per_repeat": [
+          {
+            "mean_ms": 29.03326136000487,
+            "p50_ms": 28.588470458984375,
+            "p95_ms": 33.590606689453125
+          },
+          {
+            "mean_ms": 29.711958589978167,
+            "p50_ms": 28.956085205078125,
+            "p95_ms": 39.38324737548828
+          },
+          {
+            "mean_ms": 37.41252728003474,
+            "p50_ms": 38.05262756347656,
+            "p95_ms": 48.104183197021484
+          }
+        ],
+        "scope": "batch 1, decoded BGR to CPU boxes, including square letterbox, preprocessing, transfers, forward and NMS; excludes file I/O and rendering",
+        "memory_scope": "PyTorch CUDA allocated memory for model and one full prediction including transfers, forward and NMS; increment relative to post-warmup allocation",
+        "distinct_images": 100,
+        "gpu_peak_allocated_mib": 79.537109375,
+        "gpu_peak_increment_mib": 27.89404296875,
+        "postprocess": {
+          "conf": 0.25,
+          "iou": 0.7,
+          "max_det": 300
+        }
+      }
+    },
+    {
+      "p4_area": 2,
+      "timing": {
+        "mean_ms": 14.179749919991687,
+        "p50_ms": 13.774129867553711,
+        "p95_ms": 16.104290008544922,
+        "per_repeat": [
+          {
+            "mean_ms": 13.751186230010717,
+            "p50_ms": 13.493667602539062,
+            "p95_ms": 15.25961685180664
+          },
+          {
+            "mean_ms": 14.217508979982085,
+            "p50_ms": 13.755363464355469,
+            "p95_ms": 16.646865844726562
+          },
+          {
+            "mean_ms": 14.570554549982262,
+            "p50_ms": 14.114885330200195,
+            "p95_ms": 16.210487365722656
+          }
+        ],
+        "scope": "synchronous forward wall time, batch 1, input transfer completed before timer starts",
+        "memory_scope": "PyTorch CUDA allocated memory for model, one prepared input and forward intermediates; increment relative to post-warmup allocation",
+        "distinct_images": 100,
+        "gpu_peak_allocated_mib": 92.7607421875,
+        "gpu_peak_increment_mib": 36.4306640625
+      },
+      "end_to_end_timing": {
+        "mean_ms": 32.41563971333259,
+        "p50_ms": 29.86367416381836,
+        "p95_ms": 45.19754409790039,
+        "per_repeat": [
+          {
+            "mean_ms": 29.142291810017014,
+            "p50_ms": 28.902118682861328,
+            "p95_ms": 32.842193603515625
+          },
+          {
+            "mean_ms": 38.70419124998534,
+            "p50_ms": 39.63236999511719,
+            "p95_ms": 49.80301284790039
+          },
+          {
+            "mean_ms": 29.400436079995416,
+            "p50_ms": 28.950340270996094,
+            "p95_ms": 36.18252182006836
+          }
+        ],
+        "scope": "batch 1, decoded BGR to CPU boxes, including square letterbox, preprocessing, transfers, forward and NMS; excludes file I/O and rendering",
+        "memory_scope": "PyTorch CUDA allocated memory for model and one full prediction including transfers, forward and NMS; increment relative to post-warmup allocation",
+        "distinct_images": 100,
+        "gpu_peak_allocated_mib": 92.76171875,
+        "gpu_peak_increment_mib": 41.11865234375,
+        "postprocess": {
+          "conf": 0.25,
+          "iou": 0.7,
+          "max_det": 300
+        }
+      }
+    },
+    {
+      "p4_area": 8,
+      "timing": {
+        "mean_ms": 14.329357373329307,
+        "p50_ms": 13.684545516967773,
+        "p95_ms": 19.52435874938965,
+        "per_repeat": [
+          {
+            "mean_ms": 14.729782839981453,
+            "p50_ms": 13.769550323486328,
+            "p95_ms": 20.92569351196289
+          },
+          {
+            "mean_ms": 14.105256010011544,
+            "p50_ms": 13.706520080566406,
+            "p95_ms": 16.410524368286133
+          },
+          {
+            "mean_ms": 14.153033269994921,
+            "p50_ms": 13.641109466552734,
+            "p95_ms": 17.31084442138672
+          }
+        ],
+        "scope": "synchronous forward wall time, batch 1, input transfer completed before timer starts",
+        "memory_scope": "PyTorch CUDA allocated memory for model, one prepared input and forward intermediates; increment relative to post-warmup allocation",
+        "distinct_images": 100,
+        "gpu_peak_allocated_mib": 79.5361328125,
+        "gpu_peak_increment_mib": 23.2060546875
+      },
+      "end_to_end_timing": {
+        "mean_ms": 32.766338976669736,
+        "p50_ms": 30.60155487060547,
+        "p95_ms": 45.76472091674805,
+        "per_repeat": [
+          {
+            "mean_ms": 38.68528533000699,
+            "p50_ms": 39.20981216430664,
+            "p95_ms": 49.75143814086914
+          },
+          {
+            "mean_ms": 29.89859377000812,
+            "p50_ms": 29.463573455810547,
+            "p95_ms": 36.95356369018555
+          },
+          {
+            "mean_ms": 29.71513782999409,
+            "p50_ms": 29.35299301147461,
+            "p95_ms": 33.955833435058594
+          }
+        ],
+        "scope": "batch 1, decoded BGR to CPU boxes, including square letterbox, preprocessing, transfers, forward and NMS; excludes file I/O and rendering",
+        "memory_scope": "PyTorch CUDA allocated memory for model and one full prediction including transfers, forward and NMS; increment relative to post-warmup allocation",
+        "distinct_images": 100,
+        "gpu_peak_allocated_mib": 79.537109375,
+        "gpu_peak_increment_mib": 27.89404296875,
+        "postprocess": {
+          "conf": 0.25,
+          "iou": 0.7,
+          "max_det": 300
+        }
+      }
+    }
+  ]
+}

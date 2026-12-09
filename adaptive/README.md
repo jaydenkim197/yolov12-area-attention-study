@@ -40,7 +40,7 @@ COCO train2017에서 seed 42로 개발용 500장과 학습용 2,000장을 추출
 
 ## 3. Selector 학습과 전체 평가
 
-P4 입력의 128채널 feature map을 `AdaptiveAvgPool2d(2×2)`로 요약해 512차원 특징을 만든다. MLP `512→32→3`으로 `L=2·4·8` 가운데 하나를 선택한다. 학습 데이터에서 계산한 평균과 표준편차로 특징을 정규화한다. 학습셋의 G4 평균 loss와 비용표의 G4 p50을 분모로 정하고 세 후보 중 비용이 가장 낮은 경로를 학습 라벨로 사용한다. `λ=1`로 최대 20 epoch 학습하고 개발셋의 평균 경로 비용이 가장 낮은 체크포인트를 고른다. [3개 후보 Oracle](results/selector_dev_oracle.json) · [학습 요약](results/selector_training_summary.json) · [학습 이력](results/selector_training_history.json)
+P4 입력의 128채널 feature map을 `AdaptiveAvgPool2d(2×2)`로 요약해 512차원 특징을 만든다. MLP `512→32→3`으로 `L=2·4·8` 가운데 하나를 선택한다. 학습 데이터에서 계산한 평균과 표준편차로 특징을 정규화한다. 학습셋의 G4 평균 loss와 비용표의 G4 p50을 분모로 정하고 세 후보 중 비용이 가장 낮은 경로를 학습 라벨로 사용한다. `λ=1`로 최대 20 epoch 학습하고 개발셋의 평균 경로 비용이 가장 낮은 체크포인트를 고른다. [개발셋 경로 분석](results/selector-dev-routing-diagnostics.json) · [학습 요약](results/selector_training_summary.json) · [학습 이력](results/selector_training_history.json)
 
 `--area-costs`에 사용하는 공개 비용표는 RTX 3090에서 seed 42로 뽑은 val2017 이미지 100장의 고정 경로 forward p50이다. 다른 장비의 비용으로 학습하려면 아래 지연시간 측정 명령의 seed를 42로 지정하고, 출력 `summary.json`의 각 `arms[].p4_area`와 `arms[].timing.p50_ms`를 키와 값으로 갖는 JSON을 만든다. [학습에 사용한 비용표](results/selector_area_costs.json)
 
@@ -80,20 +80,22 @@ P4 입력의 128채널 feature map을 `AdaptiveAvgPool2d(2×2)`로 요약해 512
   --benchmark --timing-images 100 --warmup 30 --samples 100 --repeats 3
 ```
 
-## 결과
+## Colab T4 결과
 
-AP는 COCO val2017 전체 5,000장의 공식 mAP50–95다. 지연시간은 RTX 3090, PyTorch CUDA FP32, 640×640 입력에서 같은 100장을 세 번 반복해 측정했다.
+COCO val2017 5,000장의 공식 mAP50–95를 보고한다. 지연시간은 같은 Tesla T4에서 PyTorch 2.5.1+cu121, CUDA 12.1, FP32, 640×640, 배치 1로 측정했다. Forward와 End-to-end는 seed 0으로 고른 동일 100장에서 각각 세 번 반복했다. Selector 라벨 정책을 재현하기 위해 기존 RTX 3090에서 측정한 학습 비용표와 `λ=1`을 사용했다. [T4 실행 설정](results/t4_run_config.json) · [학습 비용표](results/selector_area_costs.json)
 
 | P4 설정 | mAP50–95 (%) | Forward p50 (ms) | End-to-end p50 (ms) |
 |---|---:|---:|---:|
-| 고정 L=2 | 40.2129 | 9.234 | 15.498 |
-| 고정 L=4 | 40.2877 | 9.196 | 16.780 |
-| 고정 L=8 | 40.2055 | 9.261 | 15.452 |
-| 학습형 Selector | 40.2840 | 9.749 | 15.801 |
+| 고정 L=2 | 40.2221 | 14.178 | 28.376 |
+| 고정 L=4 | 40.2810 | 14.215 | 27.673 |
+| 고정 L=8 | 40.2126 | 15.125 | 26.611 |
+| 학습형 Selector | 40.2471 | 14.371 | 24.965 |
 
-Selector는 `L=2·4·8`을 각각 1,737장, 1,771장, 1,492장에서 선택했다. 선택 비율을 맞춘 Shuffle 5회의 평균 AP는 40.2392%, 표준편차는 0.0270%p였다. Selector와 G4의 AP 차이는 −0.0037%p였고, Selector의 forward p50은 0.553 ms 길었다. End-to-end p50은 이 비교에서 0.979 ms 짧았다. 별도 전후 측정에서 고정 G4의 end-to-end p50은 16.95 ms와 15.52 ms로 변동했다. [고정 경로 결과](results/fixed_area_results.csv) · [학습형 비교](results/learned_selector_results.csv) · [동일 조건 전후 측정](results/paired_timing_crosscheck.json)
+Selector와 G4의 AP 차이는 −0.0338%p였다. Selector의 Forward p50은 0.156 ms 길었고, End-to-end p50은 2.707 ms(9.8%) 짧았다. `G4 → Selector → G4` 순서로 같은 COCO100 입력을 측정한 End-to-end p50은 각각 29.241, 25.185, 29.673 ms였다. [고정 경로 결과](results/fixed_area_results.csv) · [학습형 비교](results/learned_selector_results.csv) · [전후 교차 측정](results/paired_timing_crosscheck.json) · [고정 경로 독립 측정](results/fixed_isolated_timing.json)
 
-개발용 500장에서 `λ=2`인 8개 후보 Oracle의 AP는 47.2029%였고 같은 개발셋에서 고정 G4의 AP는 46.5086%였다. Oracle의 추정 forward 비용은 9.2866 ms였다. 학습형 Selector의 전체 val2017 결과는 위 표에 제시했다. [Oracle 결과](results/oracle_dev_results.csv)
+Selector는 `L=2·4·8`을 각각 1,568장, 1,952장, 1,480장에서 선택했다. 선택 비율을 맞춘 Shuffle 5회의 평균 AP는 40.2431%였고 표준편차는 0.0410%p였다. [Shuffle 5회 결과](results/selector_shuffle_trials.json)
+
+개발용 500장에서 고정 G4의 AP는 46.5071%였다. 8개 후보 Oracle의 AP는 `λ=0.25`에서 47.3424%, `λ=2`에서 46.6324%였다. 각 설정의 추정 Forward 비용은 14.3016 ms와 13.9222 ms였다. [Oracle 결과](results/oracle_dev_results.csv)
 
 ### P4 Attention 점수 개수
 
@@ -101,11 +103,11 @@ Selector는 `L=2·4·8`을 각각 1,737장, 1,771장, 1,492장에서 선택했�
 
 | P4 영역 수 | head당 점수 개수 | val2017 선택 횟수 |
 |---|---:|---:|
-| L=2 | 1,280,000 | 1,737 |
-| L=4 | 640,000 | 1,771 |
-| L=8 | 320,000 | 1,492 |
+| L=2 | 1,280,000 | 1,568 |
+| L=4 | 640,000 | 1,952 |
+| L=8 | 320,000 | 1,480 |
 
-val2017 5,000장의 실제 선택 횟수로 가중 평균하면 `(1,737 × 1,280,000 + 1,771 × 640,000 + 1,492 × 320,000) / 5,000 = 766,848`이다. 고정 G4의 640,000개와 비교하면 `(766,848 − 640,000) / 640,000 × 100 = 19.82%` 증가했다. 이 비율은 P4 Attention 블록 하나에서 head 하나가 계산하는 이론적 점수 개수에 해당한다. 모델 전체의 FLOPs와 지연시간은 별도 지표다. [val2017 선택 횟수](results/learned_selector_results.csv)
+val2017 5,000장의 실제 선택 횟수로 가중 평균하면 `(1,568 × 1,280,000 + 1,952 × 640,000 + 1,480 × 320,000) / 5,000 = 745,984`이다. 고정 G4의 640,000개와 비교하면 `(745,984 − 640,000) / 640,000 × 100 = 16.56%` 증가했다. 이 비율은 P4 Attention 블록 하나에서 head 하나가 계산하는 이론적 점수 개수에 해당한다. 모델 전체의 FLOPs와 지연시간은 별도 지표다. [val2017 선택 횟수](results/learned_selector_results.csv)
 
 ### 후속 검증
 

@@ -8,140 +8,185 @@
   "runs": {
     "fixed_before": {
       "timing": {
-        "mean_ms": 9.444109772642454,
-        "p50_ms": 9.443695068359375,
-        "p95_ms": 9.491034507751465,
+        "mean_ms": 15.093697973328139,
+        "p50_ms": 14.608333587646484,
+        "p95_ms": 17.795166015625,
         "per_repeat": [
           {
-            "mean_ms": 9.43160290364176,
-            "p50_ms": 9.427839279174805,
-            "p95_ms": 9.480452537536621
+            "mean_ms": 14.636654969967822,
+            "p50_ms": 14.309675216674805,
+            "p95_ms": 15.376826286315918
           },
           {
-            "mean_ms": 9.452896199654788,
-            "p50_ms": 9.452535629272461,
-            "p95_ms": 9.497697830200195
+            "mean_ms": 15.211833040016245,
+            "p50_ms": 14.769451141357422,
+            "p95_ms": 16.697978973388672
           },
           {
-            "mean_ms": 9.447830214630812,
-            "p50_ms": 9.444857597351074,
-            "p95_ms": 9.498481750488281
+            "mean_ms": 15.432605910000348,
+            "p50_ms": 14.941556930541992,
+            "p95_ms": 17.995702743530273
           }
-        ]
+        ],
+        "scope": "synchronous forward wall time, batch 1, input transfer completed before timer starts",
+        "memory_scope": "PyTorch CUDA allocated memory for model, one prepared input and forward intermediates; increment relative to post-warmup allocation",
+        "distinct_images": 100,
+        "gpu_peak_allocated_mib": 79.53662109375,
+        "gpu_peak_increment_mib": 23.2060546875
       },
       "end_to_end_timing": {
-        "mean_ms": 17.018350400418665,
-        "p50_ms": 16.95085906982422,
-        "p95_ms": 17.48936653137207,
+        "mean_ms": 31.418211666671898,
+        "p50_ms": 29.2410831451416,
+        "p95_ms": 44.432464599609375,
         "per_repeat": [
           {
-            "mean_ms": 17.021199953742325,
-            "p50_ms": 16.95828628540039,
-            "p95_ms": 17.478153228759766
+            "mean_ms": 28.83827451002162,
+            "p50_ms": 27.668045043945312,
+            "p95_ms": 36.790374755859375
           },
           {
-            "mean_ms": 17.010124697117135,
-            "p50_ms": 16.93952178955078,
-            "p95_ms": 17.432851791381836
+            "mean_ms": 37.43497736999416,
+            "p50_ms": 37.292869567871094,
+            "p95_ms": 48.26811599731445
           },
           {
-            "mean_ms": 17.023726550396532,
-            "p50_ms": 16.94061279296875,
-            "p95_ms": 17.49221420288086
+            "mean_ms": 27.98138311999992,
+            "p50_ms": 27.44406509399414,
+            "p95_ms": 33.95469665527344
           }
-        ]
+        ],
+        "scope": "batch 1, decoded BGR to CPU boxes, including square letterbox, preprocessing, transfers, forward and NMS; excludes file I/O and rendering",
+        "memory_scope": "PyTorch CUDA allocated memory for model and one full prediction including transfers, forward and NMS; increment relative to post-warmup allocation",
+        "distinct_images": 100,
+        "gpu_peak_allocated_mib": 79.53759765625,
+        "gpu_peak_increment_mib": 27.89404296875,
+        "postprocess": {
+          "conf": 0.25,
+          "iou": 0.7,
+          "max_det": 300
+        }
       }
     },
     "learned": {
       "timing": {
-        "mean_ms": 9.659894918634867,
-        "p50_ms": 9.658600807189941,
-        "p95_ms": 9.704594612121582,
+        "mean_ms": 16.576122873323886,
+        "p50_ms": 15.440437316894531,
+        "p95_ms": 25.220054626464844,
         "per_repeat": [
           {
-            "mean_ms": 9.64819101151079,
-            "p50_ms": 9.651361465454102,
-            "p95_ms": 9.704679489135742
+            "mean_ms": 18.141886389998945,
+            "p50_ms": 15.708183288574219,
+            "p95_ms": 27.5553035736084
           },
           {
-            "mean_ms": 9.66758935013786,
-            "p50_ms": 9.663966178894043,
-            "p95_ms": 9.700284957885742
+            "mean_ms": 15.980032890010989,
+            "p50_ms": 15.788331985473633,
+            "p95_ms": 18.903106689453125
           },
           {
-            "mean_ms": 9.663904394255951,
-            "p50_ms": 9.658576011657715,
-            "p95_ms": 9.709900856018066
+            "mean_ms": 15.606449339961728,
+            "p50_ms": 15.337797164916992,
+            "p95_ms": 19.32322883605957
           }
-        ]
+        ],
+        "scope": "synchronous forward wall time, batch 1, input transfer completed before timer starts",
+        "memory_scope": "PyTorch CUDA allocated memory for model, one prepared input and forward intermediates; increment relative to post-warmup allocation",
+        "distinct_images": 100,
+        "gpu_peak_allocated_mib": 83.0078125,
+        "gpu_peak_increment_mib": 36.4306640625
       },
       "end_to_end_timing": {
-        "mean_ms": 14.292379913774008,
-        "p50_ms": 14.269454956054688,
-        "p95_ms": 15.4077730178833,
+        "mean_ms": 28.485592476643735,
+        "p50_ms": 25.18485450744629,
+        "p95_ms": 40.73665237426758,
         "per_repeat": [
           {
-            "mean_ms": 14.307741957018152,
-            "p50_ms": 14.303926467895508,
-            "p95_ms": 15.328730583190918
+            "mean_ms": 25.412121639997167,
+            "p50_ms": 24.730236053466797,
+            "p95_ms": 30.717041015625
           },
           {
-            "mean_ms": 14.285922904964536,
-            "p50_ms": 14.251602172851562,
-            "p95_ms": 15.648504257202148
+            "mean_ms": 26.832244949955566,
+            "p50_ms": 24.38663101196289,
+            "p95_ms": 40.666507720947266
           },
           {
-            "mean_ms": 14.283474879339337,
-            "p50_ms": 14.255298614501953,
-            "p95_ms": 15.39337158203125
+            "mean_ms": 33.212410839978475,
+            "p50_ms": 34.056610107421875,
+            "p95_ms": 42.10565185546875
           }
-        ]
+        ],
+        "scope": "batch 1, decoded BGR to CPU boxes, including square letterbox, preprocessing, transfers, forward and NMS; excludes file I/O and rendering",
+        "memory_scope": "PyTorch CUDA allocated memory for model and one full prediction including transfers, forward and NMS; increment relative to post-warmup allocation",
+        "distinct_images": 100,
+        "gpu_peak_allocated_mib": 83.00830078125,
+        "gpu_peak_increment_mib": 41.1181640625,
+        "postprocess": {
+          "conf": 0.25,
+          "iou": 0.7,
+          "max_det": 300
+        }
       }
     },
     "fixed_after": {
       "timing": {
-        "mean_ms": 9.41015994680735,
-        "p50_ms": 9.399124145507812,
-        "p95_ms": 9.45161247253418,
+        "mean_ms": 14.968808786663127,
+        "p50_ms": 14.464591979980469,
+        "p95_ms": 17.422544479370117,
         "per_repeat": [
           {
-            "mean_ms": 9.403526530368254,
-            "p50_ms": 9.404659271240234,
-            "p95_ms": 9.438344955444336
+            "mean_ms": 14.695207810009379,
+            "p50_ms": 14.336241722106934,
+            "p95_ms": 15.997817993164062
           },
           {
-            "mean_ms": 9.42517998162657,
-            "p50_ms": 9.39295768737793,
-            "p95_ms": 9.631546020507812
+            "mean_ms": 15.148301029989852,
+            "p50_ms": 14.593194961547852,
+            "p95_ms": 18.9407901763916
           },
           {
-            "mean_ms": 9.401773328427225,
-            "p50_ms": 9.399334907531738,
-            "p95_ms": 9.443613052368164
+            "mean_ms": 15.062917519990151,
+            "p50_ms": 14.46129035949707,
+            "p95_ms": 18.28777503967285
           }
-        ]
+        ],
+        "scope": "synchronous forward wall time, batch 1, input transfer completed before timer starts",
+        "memory_scope": "PyTorch CUDA allocated memory for model, one prepared input and forward intermediates; increment relative to post-warmup allocation",
+        "distinct_images": 100,
+        "gpu_peak_allocated_mib": 79.53662109375,
+        "gpu_peak_increment_mib": 23.2060546875
       },
       "end_to_end_timing": {
-        "mean_ms": 15.607645148799444,
-        "p50_ms": 15.519744873046875,
-        "p95_ms": 17.35352325439453,
+        "mean_ms": 31.210239790008625,
+        "p50_ms": 29.67310905456543,
+        "p95_ms": 43.280181884765625,
         "per_repeat": [
           {
-            "mean_ms": 15.572260152548552,
-            "p50_ms": 15.473420143127441,
-            "p95_ms": 17.289554595947266
+            "mean_ms": 36.5076743300051,
+            "p50_ms": 36.248863220214844,
+            "p95_ms": 48.39408874511719
           },
           {
-            "mean_ms": 15.782558486098424,
-            "p50_ms": 15.74365234375,
-            "p95_ms": 17.52727508544922
+            "mean_ms": 28.92439342999296,
+            "p50_ms": 28.082168579101562,
+            "p95_ms": 36.932212829589844
           },
           {
-            "mean_ms": 15.468116807751358,
-            "p50_ms": 15.414712905883789,
-            "p95_ms": 16.817567825317383
+            "mean_ms": 28.19865161002781,
+            "p50_ms": 27.53200912475586,
+            "p95_ms": 35.327266693115234
           }
-        ]
+        ],
+        "scope": "batch 1, decoded BGR to CPU boxes, including square letterbox, preprocessing, transfers, forward and NMS; excludes file I/O and rendering",
+        "memory_scope": "PyTorch CUDA allocated memory for model and one full prediction including transfers, forward and NMS; increment relative to post-warmup allocation",
+        "distinct_images": 100,
+        "gpu_peak_allocated_mib": 79.53759765625,
+        "gpu_peak_increment_mib": 27.89404296875,
+        "postprocess": {
+          "conf": 0.25,
+          "iou": 0.7,
+          "max_det": 300
+        }
       }
     }
   }

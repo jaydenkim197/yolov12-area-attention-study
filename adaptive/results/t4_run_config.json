@@ -1,0 +1,41 @@
+{
+  "study_commit": "f916d45fa4b100e8729fe0f0216128a791e6797a",
+  "author_commit": "64d5ffc6db35a1bde446689ab8450ecd43475e00",
+  "weight_sha256": "37080c2891b94c62998f0bfb552dd70c32f9f2ee36618b9e7b3da49b49e150ac",
+  "runtime": {
+    "gpu": "Tesla T4",
+    "torch": "2.5.1+cu121",
+    "cuda": "12.1",
+    "python": "3.12.3",
+    "numpy": "2.2.6",
+    "opencv": "5.1.0",
+    "pycocotools": "2.0.11",
+    "flash_attention_installed": false
+  },
+  "cost_mode": "original",
+  "imgsz": 640,
+  "precision": "FP32",
+  "batch": 1,
+  "timing_seed": 0,
+  "split_seed": 42,
+  "notebook_version": 1,
+  "runtime_platform": "Google Colab",
+  "selector_cost_input_gpu": "NVIDIA GeForce RTX 3090",
+  "dataset": {
+    "val2017": 5000,
+    "train2017_training": 2000,
+    "train2017_development": 500
+  },
+  "stage_wall_seconds": {
+    "fixed-coco100": 75.56594357799997,
+    "fixed-coco2017": 830.692206848,
+    "oracle-dev500": 359.52378699299993,
+    "selector-train2000": 210.80068569900004,
+    "fixed-matched-timing": 54.28766217899988,
+    "selector-val2017": 893.347044266,
+    "fixed-isolated-timing": 55.95063382799981,
+    "paired-fixed-before": 23.671458666000035,
+    "paired-learned": 32.36537759099974,
+    "paired-fixed-after": 24.0296006210001
+  }
+}

@@ -1,7 +1,7 @@
 {
   "commit": "64d5ffc6db35a1bde446689ab8450ecd43475e00",
   "base_checkpoint_sha256": "37080c2891b94c62998f0bfb552dd70c32f9f2ee36618b9e7b3da49b49e150ac",
-  "device": "NVIDIA GeForce RTX 3090",
+  "device": "Tesla T4",
   "torch": "2.5.1+cu121",
   "forward_precision": "torch.float32",
   "attention_backend": "explicit PyTorch attention",
@@ -28,7 +28,7 @@
   },
   "loss_normalizer": {
     "scope": "G4 mean native loss on selector training split",
-    "value": 2.912126302719116
+    "value": 2.9120616912841797
   },
   "routing": "native loss / train G4 mean loss + lambda * fixed forward p50 / G4 forward p50",
   "selector": {
@@ -47,30 +47,30 @@
   },
   "epochs_run": 20,
   "best": {
-    "epoch": 18,
-    "train_cross_entropy": 0.6704044799804687,
-    "dev_cross_entropy": 1.2794896364212036,
-    "dev_route_accuracy": 0.3400000035762787,
-    "dev_selected_mean_native_loss": 2.9898035526275635,
-    "dev_selected_mean_cost": 2.028667688369751,
-    "dev_estimated_forward_ms": 9.353648574829101,
+    "epoch": 17,
+    "train_cross_entropy": 0.6945944213867188,
+    "dev_cross_entropy": 1.2605267763137817,
+    "dev_route_accuracy": 0.37400001287460327,
+    "dev_selected_mean_native_loss": 2.990593671798706,
+    "dev_selected_mean_cost": 2.0289103984832764,
+    "dev_estimated_forward_ms": 9.353168891906739,
     "dev_selected_area_counts": {
-      "2": 176,
-      "4": 190,
-      "8": 134
+      "2": 156,
+      "4": 201,
+      "8": 143
     }
   },
-  "dev_oracle_mean_cost": 2.010662794113159,
+  "dev_oracle_mean_cost": 2.0106663703918457,
   "train_count": 2000,
   "dev_count": 500,
   "train_target_area_counts": {
-    "2": 665,
-    "4": 688,
-    "8": 647
+    "2": 661,
+    "4": 689,
+    "8": 650
   },
   "dev_target_area_counts": {
-    "2": 171,
-    "4": 169,
+    "2": 169,
+    "4": 171,
     "8": 160
   },
   "scope": "Selector development metrics. Estimated forward cost excludes selector and routing overhead."
