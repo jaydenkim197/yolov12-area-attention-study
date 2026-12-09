@@ -4,12 +4,14 @@ YOLOv12-N의 P4 Attention을 변경한 두 실험의 구현과 COCO 평가 결�
 
 ## Results
 
-| 실험 | COCO val2017 5,000장 mAP50–95 | 관찰 |
-|---|---:|---|
-| Adaptive | 고정 L=4 40.2810%, Selector 40.2471% | 동일 입력의 Forward p50은 14.215 → 14.371 ms, End-to-end p50은 27.673 → 24.965 ms였습니다. |
-| Cross-Area | G4 40.2810%, R8 40.2886%, AttentionPool 40.2884% | Colab T4에서 R8과 AttentionPool은 G4 대비 각각 +0.0076%p, +0.0074%p였습니다. |
+| 실험 | GPU | COCO val2017 5,000장 mAP50–95 | 관찰 |
+|---|---|---:|---|
+| Adaptive | Colab T4 | 고정 L=4 40.2810%, Selector 40.2471% | End-to-end p50 27.673 → 24.965 ms. [T4 실행 설정](adaptive/results/t4_run_config.json) |
+| Adaptive | RTX 3090 | 고정 L=4 40.2877%, Selector 40.2840% | End-to-end p50 16.780 → 15.801 ms. [RTX 3090 결과](adaptive/results/rtx3090/) |
+| Cross-Area | Colab T4 | G4 40.2810%, R8 40.2886%, AttentionPool 40.2884% | R8과 AttentionPool은 G4 대비 각각 +0.0076%p, +0.0074%p였습니다. |
+| Cross-Area | RTX 3090 | G4 40.2809%, R8 40.2885%, AttentionPool 40.2883% | R8과 AttentionPool은 G4 대비 각각 +0.0076%p, +0.0074%p였습니다. [RTX 3090 결과](cross-area/results/rtx3090/) |
 
-각 행의 결과는 해당 실험에서 실행한 G4를 기준으로 비교합니다. 백본과 검출 가중치를 고정한 전체 검증과 일부 재학습 조건을 각각의 실험 문서에서 설명합니다. 두 실험은 PyTorch FP32, 배치 1로 측정했습니다. 두 실험의 결과는 Colab Tesla T4에서 얻었습니다. [Adaptive T4 실행 설정](adaptive/results/t4_run_config.json)
+각 행은 해당 장비에서 실행한 G4를 기준으로 비교합니다. 두 장비에서 PyTorch FP32, 640×640, 배치 1 조건으로 평가했습니다. 검출 가중치를 고정한 전체 검증과 일부 재학습 조건은 각 실험 문서에 기록했습니다.
 
 ## Setup
 

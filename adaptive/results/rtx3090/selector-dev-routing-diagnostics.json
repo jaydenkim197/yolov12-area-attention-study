@@ -1,0 +1,91 @@
+{
+  "experiment": "Adaptive Area Attention",
+  "dataset": {
+    "name": "COCO train2017 development subset",
+    "images": 500,
+    "sampling_seed": 42
+  },
+  "model": "YOLOv12-N turbo",
+  "author_code_commit": "64d5ffc6db35a1bde446689ab8450ecd43475e00",
+  "checkpoint_sha256": "37080c2891b94c62998f0bfb552dd70c32f9f2ee36618b9e7b3da49b49e150ac",
+  "precision": "PyTorch FP32 with explicit Attention",
+  "candidate_p4_areas": [
+    2,
+    4,
+    8
+  ],
+  "p5_area": 1,
+  "routing_cost": {
+    "formula": "detection_loss(L) / mean_train_G4_loss + lambda * forward_p50_ms(L) / forward_p50_ms(4)",
+    "mean_train_G4_loss": 2.912126302719116,
+    "loss_normalization_split": "COCO train2017 selector training subset (2,000 images)",
+    "forward_p50_ms": {
+      "2": 9.362215995788574,
+      "4": 9.33503532409668,
+      "8": 9.36878776550293
+    },
+    "tie_break": "Choose the lower measured Forward p50, then the smaller L."
+  },
+  "results": {
+    "lambda_0_counts": {
+      "2": 189,
+      "4": 127,
+      "8": 184
+    },
+    "lambda_1_counts": {
+      "2": 171,
+      "4": 169,
+      "8": 160
+    },
+    "changed_route_count": 44,
+    "changed_route_fraction": 0.088,
+    "lambda_1_routes_matching_saved_development_labels": 500,
+    "lambda_1_median_gap_between_two_lowest_costs": 0.00933331478687549,
+    "transition_matrix": {
+      "lambda_0_areas": [
+        2,
+        4,
+        8
+      ],
+      "lambda_1_areas": [
+        2,
+        4,
+        8
+      ],
+      "image_counts": [
+        [
+          169,
+          20,
+          0
+        ],
+        [
+          0,
+          127,
+          0
+        ],
+        [
+          2,
+          22,
+          160
+        ]
+      ]
+    }
+  },
+  "interpretation": {
+    "scope": "Development-set route labels with and without the fixed Forward timing term.",
+    "oracle_distinction": "The separate selector development Oracle in selector_dev_oracle.json uses the development split G4 mean as its loss normalizer.",
+    "limits": "The experiment uses measured per-route timing medians and a single development split. Inference latency and validation AP require separate measurements."
+  },
+  "reproduction": {
+    "instructions": "Follow adaptive/README.md to prepare the splits and run area_oracle.py to collect per-image fixed-route losses in G2, G4 and G8. Apply the formula with the public Selector training G4 mean and timing table. Select the minimum-cost L at lambda 0 and 1 for each of the 500 images. Count the transitions.",
+    "references": [
+      "adaptive/README.md",
+      "adaptive/area_oracle.py",
+      "adaptive/train_area_selector.py",
+      "adaptive/results/image_ids/dev_image_ids.txt",
+      "adaptive/results/rtx3090/selector_area_costs.json",
+      "adaptive/results/rtx3090/selector_training_summary.json",
+      "adaptive/results/rtx3090/selector_dev_oracle.json"
+    ]
+  }
+}

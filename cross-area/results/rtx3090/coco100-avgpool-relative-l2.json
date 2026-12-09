@@ -1,0 +1,71 @@
+{
+  "experiment": "Cross-Area Attention",
+  "dataset": {
+    "name": "COCO100 subset of COCO val2017",
+    "images": 100,
+    "sampling_seed": 42
+  },
+  "model": "YOLOv12-N turbo",
+  "author_code_commit": "64d5ffc6db35a1bde446689ab8450ecd43475e00",
+  "checkpoint_sha256": "37080c2891b94c62998f0bfb552dd70c32f9f2ee36618b9e7b3da49b49e150ac",
+  "gpu": "NVIDIA GeForce RTX 3090",
+  "precision": "PyTorch FP32 with TF32 disabled",
+  "flash_attention": false,
+  "input_size": [
+    640,
+    640
+  ],
+  "batch_size": 1,
+  "probe": {
+    "feature_path": "Fixed original G4 input features at each observed P4 Attention block",
+    "comparison": "Original local Attention versus Attention with one AvgPool representative K/V per area",
+    "p4_areas": 4,
+    "local_tokens_per_area": 400,
+    "representative_kv_pairs_per_query": 4,
+    "other_area_representative_kv_pairs_per_query": 3,
+    "output_scope": "Attention-weighted value output before the position perceiver is added and before output projection",
+    "relative_l2_formula": "norm(extended_AV - local_AV, 2) / max(norm(local_AV, 2), 1e-12)"
+  },
+  "results": {
+    "observation_count": 400,
+    "aggregation": "Arithmetic mean of the relative L2 ratios across 100 images and four P4 blocks, with equal weight per image-block pair.",
+    "relative_l2_mean": 0.0016719647653189896,
+    "relative_l2_mean_pct": 0.16719647653189895,
+    "per_p4_block_means": [
+      {
+        "block": 1,
+        "observations": 100,
+        "relative_l2_mean": 0.0025255207472946496
+      },
+      {
+        "block": 2,
+        "observations": 100,
+        "relative_l2_mean": 0.0006276521884137765
+      },
+      {
+        "block": 3,
+        "observations": 100,
+        "relative_l2_mean": 0.0031473654718138276
+      },
+      {
+        "block": 4,
+        "observations": 100,
+        "relative_l2_mean": 0.0003873206537537044
+      }
+    ]
+  },
+  "interpretation": {
+    "scope": "Pre-projection activation change at the observed P4 blocks on this COCO100 subset.",
+    "limits": "The probe holds the input feature tensors fixed. Detector AP and runs with each variant carrying its own upstream features are separate measurements."
+  },
+  "reproduction": {
+    "instructions": "Run the diagnose_cross_area.py command in cross-area/README.md. In its attention_observations.json output, choose feature_path G4 and variant avg, then average attention_output_relative_l2 over the 400 records.",
+    "references": [
+      "cross-area/README.md",
+      "cross-area/diagnose_cross_area.py",
+      "cross-area/attention_diagnostics.py",
+      "cross-area/results/diagnostics.md",
+      "adaptive/results/image_ids/pilot_image_ids.txt"
+    ]
+  }
+}
